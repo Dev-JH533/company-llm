@@ -8,7 +8,7 @@
 |---|---|---|
 | `docs/plan.md` | 전체 계획, 진행 상태, 결정 이유, 알려진 답변 오류 | 작업 전 |
 | `README.md` | 준비, 실행 방법, API, 파일 등록 시 주의할 점 | 실행하거나 API를 쓸 때 |
-| `docs/git-workflow.md` | 브랜치, 커밋 메시지, PR, 계정 | 커밋, push, PR 전 |
+| `docs/git-workflow.md` | 브랜치, 커밋 메시지, PR, 리뷰, 계정 | 커밋, push, PR, 리뷰, 병합 전 |
 | `.claude/rules/backend.md` | 계층, 트랜잭션, 예외, DB, 테스트 | 백엔드 파일을 다룰 때 자동 로드 |
 | `.claude/rules/frontend.md` | 컴포넌트, 백엔드 호출, 스트리밍, 스타일, 테스트 | 프론트엔드 파일을 다룰 때 자동 로드 |
 

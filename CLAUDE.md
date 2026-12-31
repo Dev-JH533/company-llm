@@ -26,11 +26,10 @@ backend/      Spring Boot 4, Java 21, Spring AI (포트 8081)
   document/   문서와 버전 저장
 eval/         규정 등록 스크립트, 평가 질문, 평가 스크립트
 sample-docs/  테스트용 가상 규정. TextExtractorTest가 여기의 PDF와 DOCX를 읽는다
+frontend/     Nuxt 4, TypeScript (포트 3000). 채팅 화면
 compose.yaml  PostgreSQL + pgvector (포트 5433)
 .claude/      영역별 작성 규칙(rules), 민감 파일 차단 설정과 hook
 ```
-
-`frontend/`(Nuxt 4)는 3단계에서 만든다.
 
 ## 명령
 
@@ -40,6 +39,8 @@ compose.yaml  PostgreSQL + pgvector (포트 5433)
 | 백엔드 실행 | `cd backend && ./gradlew bootRun` |
 | 테스트와 포맷 검사 | `cd backend && ./gradlew check` |
 | Java 포맷 맞추기 | `cd backend && ./gradlew format` (`check`와 따로 실행한다) |
+| 프론트엔드 실행 | `cd frontend && npm run dev` |
+| 프론트엔드 스타일, 타입, 테스트 검사 | `cd frontend && npm run check` |
 | 차단 hook 테스트 | `node --test .claude/hooks/guard-private.test.js` |
 | 추출 결과 확인(저장 안 함) | `node eval/register.mjs --preview <파일>` |
 | 검색 평가 | `node eval/run.mjs` |

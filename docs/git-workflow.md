@@ -56,11 +56,10 @@ Claude는 커밋, push, PR 생성, 리뷰, 병합을 사용자가 요청한 것�
 ## 커밋 전 확인
 
 - 백엔드를 바꿨으면 `cd backend && ./gradlew check`를 통과시킨다.
+- 프론트엔드를 바꿨으면 `cd frontend && npm run check`를 통과시키고, 화면이 달라졌으면 넓은 화면과 좁은 화면을 캡처해 확인한다.
 - 차단 hook을 바꿨으면 `node --test .claude/hooks/guard-private.test.js`를 통과시킨다.
 - 검색 방식, 답변 지시문, 모델을 바꿨으면 `CLAUDE.md` 작업 규칙에 따라 평가하고 결과를 커밋 본문에 적는다.
 - `git add .` 대신 파일을 지정하고 `git diff --cached`로 올릴 내용을 확인한다.
-
-프론트엔드 검사 명령은 3단계에서 `frontend/`를 만들 때 추가한다.
 
 ## push 전 확인
 

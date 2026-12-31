@@ -9,6 +9,7 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.stereotype.Service;
 
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import dev.companyllm.retrieval.ChunkSearcher;
 import dev.companyllm.retrieval.RetrievedChunk;
@@ -51,22 +52,31 @@ public class ChatService {
 		return this.searcher.search(question, this.properties.topK());
 	}
 
-	/** 검색된 조항이 없으면 모델을 부르지 않는다. */
-	public Answer ask(String question) {
+	/** 답변 조각을 차례로 보낸 뒤 출처를 하나 보낸다. 검색된 조항이 없으면 모델을 부르지 않는다. */
+	public Flux<AnswerPart> ask(String question) {
 		List<RetrievedChunk> sources = search(question);
 		if (sources.isEmpty()) {
-			return new Answer(sources, Flux.just(NOT_FOUND + "."));
+			return withSources(Flux.just(NOT_FOUND + "."), sources);
 		}
 		// 규정 본문의 중괄호가 템플릿 변수로 해석되지 않도록 메시지 객체로 전달한다
 		Flux<String> tokens = this.chat.prompt()
 			.messages(new SystemMessage(INSTRUCTIONS + format(sources)), new UserMessage(question))
 			.stream()
 			.content();
-		return new Answer(sources, tokens);
+		return withSources(tokens, sources);
 	}
 
-	/** 근거가 없다는 답변인지 확인한다. 이때는 출처를 보여 주지 않는다. */
-	public static boolean isNotFound(String answer) {
+	/** 근거가 없다는 답변이면 출처를 비워 보낸다. */
+	static Flux<AnswerPart> withSources(Flux<String> tokens, List<RetrievedChunk> sources) {
+		return Flux.defer(() -> {
+			StringBuilder text = new StringBuilder();
+			Flux<AnswerPart> parts = tokens.doOnNext(text::append).map(Token::new);
+			return parts
+				.concatWith(Mono.fromSupplier(() -> new Sources(isNotFound(text.toString()) ? List.of() : sources)));
+		});
+	}
+
+	private static boolean isNotFound(String answer) {
 		return answer.strip().startsWith(NOT_FOUND);
 	}
 
@@ -77,7 +87,14 @@ public class ChatService {
 			.collect(Collectors.joining("\n\n"));
 	}
 
-	public record Answer(List<RetrievedChunk> sources, Flux<String> tokens) {
+	public sealed interface AnswerPart {
+
+	}
+
+	public record Token(String text) implements AnswerPart {
+	}
+
+	public record Sources(List<RetrievedChunk> chunks) implements AnswerPart {
 	}
 
 }

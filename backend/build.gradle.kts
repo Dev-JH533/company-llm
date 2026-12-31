@@ -36,6 +36,8 @@ dependencies {
 	implementation("org.apache.poi:poi-ooxml:5.5.1")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	// 패키지 경계와 작성 규칙 검사 (ArchitectureTest)
+	testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/private-docs/**)",
+      "Edit(/private-docs/**)",
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Read(**/.env.local)",
+      "Edit(**/.env.local)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-private.js\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

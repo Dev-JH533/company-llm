@@ -1,0 +1,21 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 실제 회사 규정 원문은 올리지 않는다. 가상 규정은 sample-docs/에 둔다
+private-docs/
+
+# 빌드 결과
+.gradle/
+build/
+bin/
+!backend/gradle/wrapper/gradle-wrapper.jar
+node_modules/
+.nuxt/
+.output/
+logs/
+
+.idea/
+.vscode/
+*.iml

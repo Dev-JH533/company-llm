@@ -1,0 +1,22 @@
+# 개발용 DB. Ollama는 GPU를 쓰기 위해 Windows에 직접 설치해 실행한다.
+name: company-llm
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_DB: companyllm
+      POSTGRES_USER: companyllm
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-companyllm-local}
+    ports:
+      # 이 PC에서만 접속할 수 있게 한다
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U companyllm -d companyllm"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  db-data:

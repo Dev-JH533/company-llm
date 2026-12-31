@@ -14,7 +14,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import reactor.core.publisher.Flux;
 
 import dev.companyllm.app.ChatService;
-import dev.companyllm.app.ChatService.Answer;
+import dev.companyllm.app.ChatService.AnswerPart;
+import dev.companyllm.app.ChatService.Sources;
+import dev.companyllm.app.ChatService.Token;
 import dev.companyllm.retrieval.RetrievedChunk;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,12 +40,8 @@ class ChatControllerTest {
 
 	@Test
 	void sourcesFollowAnswer() throws Exception {
-		assertThat(ask(Flux.just("15일", "입니다."))).containsSubsequence("15일", "event:sources", "제21조");
-	}
-
-	@Test
-	void sourcesAreHiddenWhenAnswerIsNotFound() throws Exception {
-		assertThat(ask(Flux.just("규정에서 찾을 ", "수 없습니다."))).contains("event:sources").doesNotContain("제21조");
+		assertThat(ask(Flux.just(new Token("15일"), new Token("입니다."), new Sources(SOURCES)))).containsSubsequence("15일",
+				"event:sources", "제21조");
 	}
 
 	@Test
@@ -59,8 +57,8 @@ class ChatControllerTest {
 			.andExpect(jsonPath("$.detail").value("질문을 입력하세요."));
 	}
 
-	private String ask(Flux<String> tokens) throws Exception {
-		given(this.chat.ask("질문")).willReturn(new Answer(SOURCES, tokens));
+	private String ask(Flux<AnswerPart> parts) throws Exception {
+		given(this.chat.ask("질문")).willReturn(parts);
 		MvcResult result = this.mvc
 			.perform(post("/api/chat").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"질문\"}"))
 			.andReturn();

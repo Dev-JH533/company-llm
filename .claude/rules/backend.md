@@ -65,9 +65,3 @@ paths:
 - 컨트롤러는 `@WebMvcTest`와 `@MockitoBean` 서비스로 테스트한다. 예: `DocumentControllerTest`
 - 추출, 분할, 결과 병합 같은 순수 로직은 Spring 없이 테스트한다. 예: `ArticleParserTest`
 - 메서드 이름은 기대하는 동작을 영어 문장으로 쓴다. 예: `missingFileIs400`
-
-## 아직 맞추지 못한 부분
-
-새 코드는 아래를 따라 하지 않는다. 고치면 이 목록에서 지운다.
-
-- `ChatController.ask()`가 답변 문장을 모아 출처를 표시할지 판단한다. 3단계에서 채팅 API를 다룰 때 `ChatService`로 옮긴다.

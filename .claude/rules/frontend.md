@@ -16,7 +16,7 @@ paths:
 | 백엔드 호출, SSE 해석, 계산 같은 순수 함수 | `app/utils/` |
 | 백엔드 요청·응답 타입 | `app/types/` |
 | 색, 간격, 글자 크기, 모서리 값과 공통 클래스 | `app/assets/css/main.css` |
-| 브라우저 요청을 백엔드로 넘기는 코드 | `server/api/[...path].ts` |
+| 브라우저 요청을 백엔드로 넘기는 코드 | `server/api/[...path].ts`, `server/utils/proxyToBackend.ts` |
 
 ## 컴포넌트
 

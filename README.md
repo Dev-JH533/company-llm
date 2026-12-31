@@ -61,3 +61,5 @@ node eval/run.mjs --answer     # 답변까지 평가
 - 화면이 없다. API와 `eval/` 스크립트로만 쓴다.
 
 실제 회사 규정은 `private-docs/`에 둔다. 이 폴더는 Git에서 제외된다.
+
+Claude Code는 저장소 루트에서 시작한다. `backend/` 같은 하위 폴더에서 시작하면 `private-docs/`와 `.env` 접근을 막는 설정과 hook이 적용되지 않는다. hook이 실패했을 때도 명령을 막으려면 Claude Code 2.1.295 이상이 필요하다.

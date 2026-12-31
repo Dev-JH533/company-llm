@@ -5,8 +5,10 @@
       "Edit(/private-docs/**)",
       "Read(**/.env)",
       "Edit(**/.env)",
-      "Read(**/.env.local)",
-      "Edit(**/.env.local)"
+      "Read(**/.env.*)",
+      "Read(!.env.example)",
+      "Edit(**/.env.*)",
+      "Edit(!.env.example)"
     ]
   },
   "hooks": {
@@ -14,7 +16,13 @@
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-private.js\"", "timeout": 10 }
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-private.js"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
         ]
       }
     ]
